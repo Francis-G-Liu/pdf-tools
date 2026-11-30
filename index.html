@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>本地 PDF 工具箱 — 文件不上传，全部在浏览器里处理</title>
+<meta name="description" content="免费在线 PDF 合并、拆分、压缩、转图片。文件永不上传，只在你的浏览器本地处理，隐私安全。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📄</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header>
+  <h1>📄 本地 PDF 工具箱</h1>
+  <p class="sub">合并 · 拆分 · 压缩 · 转图片 —— 免费，不限次</p>
+  <div class="privacy">🔒 文件不上传，只在你的浏览器里处理 &nbsp;·&nbsp; 关闭页面即清除，不留服务器记录</div>
+</header>
+
+<main>
+  <div class="tabs">
+    <button data-tool="merge" class="active">🔗 PDF 合并</button>
+    <button data-tool="split">✂️ PDF 拆分</button>
+    <button data-tool="compress">🗜️ PDF 压缩</button>
+    <button data-tool="image">🖼️ PDF 转图片</button>
+  </div>
+
+  <!-- 合并 -->
+  <section class="card tool" id="tool-merge">
+    <h2>PDF 合并</h2>
+    <p class="desc">把多个 PDF 按顺序合并成一个。拖动列表可调整顺序。</p>
+    <div class="drop" id="merge-drop">点击选择或拖入多个 PDF 文件<input type="file" id="merge-input" accept=".pdf,application/pdf" multiple></div>
+    <ul class="filelist" id="merge-list"></ul>
+    <div class="row"><span id="merge-total" style="color:var(--muted);font-size:14px"></span></div>
+    <button class="btn" id="merge-run" disabled>开始合并</button>
+    <div class="status" id="merge-status"></div>
+    <div class="result" id="merge-result"></div>
+  </section>
+
+  <!-- 拆分 -->
+  <section class="card tool hidden" id="tool-split">
+    <h2>PDF 拆分</h2>
+    <p class="desc">按页码范围把一个 PDF 拆成多个文件，例如 <code>1-3,5,8-10</code> 会拆出 3 个文件。</p>
+    <div class="drop" id="split-drop">点击选择或拖入一个 PDF 文件<input type="file" id="split-input" accept=".pdf,application/pdf"></div>
+    <div class="row"><span id="split-info" style="color:var(--muted);font-size:14px"></span></div>
+    <div class="row"><label>页码范围：</label><input type="text" id="split-ranges" placeholder="例如：1-3,5,8-10"></div>
+    <button class="btn" id="split-run" disabled>开始拆分</button>
+    <div class="status" id="split-status"></div>
+    <div class="result" id="split-result"></div>
+  </section>
+
+  <!-- 压缩 -->
+  <section class="card tool hidden" id="tool-compress">
+    <h2>PDF 压缩</h2>
+    <p class="desc">先尝试无损重排（去元数据、对象流压缩），不够再逐档降低图片画质，直到达到目标大小为止。尽力而为，并如实告诉你结果。</p>
+    <div class="drop" id="compress-drop">点击选择或拖入一个 PDF 文件<input type="file" id="compress-input" accept=".pdf,application/pdf"></div>
+    <div class="row"><span id="compress-info" style="color:var(--muted);font-size:14px"></span></div>
+    <div class="row"><label>目标大小：</label>
+      <select id="compress-target">
+        <option value="1">压到 1 MB 以下</option>
+        <option value="0.5">压到 500 KB 以下</option>
+        <option value="0.2">压到 200 KB 以下</option>
+      </select>
+    </div>
+    <button class="btn" id="compress-run" disabled>开始压缩</button>
+    <div class="progress"><i id="compress-bar"></i></div>
+    <div class="status" id="compress-status"></div>
+    <div class="result" id="compress-result"></div>
+  </section>
+
+  <!-- 转图片 -->
+  <section class="card tool hidden" id="tool-image">
+    <h2>PDF 转图片</h2>
+    <p class="desc">把每一页导出为 PNG 或 JPG 图片，可单张下载或打包 ZIP。</p>
+    <div class="drop" id="img-drop">点击选择或拖入一个 PDF 文件<input type="file" id="img-input" accept=".pdf,application/pdf"></div>
+    <div class="row"><span id="img-info" style="color:var(--muted);font-size:14px"></span></div>
+    <div class="row">
+      <label>格式：</label>
+      <select id="img-format"><option value="png">PNG（无损）</option><option value="jpeg">JPG（更小）</option></select>
+      <label>清晰度：</label>
+      <select id="img-dpi"><option value="72">72 DPI（快速）</option><option value="150" selected>150 DPI（推荐）</option><option value="300">300 DPI（打印）</option></select>
+    </div>
+    <button class="btn" id="img-run" disabled>开始导出</button>
+    <div class="progress"><i id="img-bar"></i></div>
+    <div class="status" id="img-status"></div>
+    <div class="result" id="img-result"></div>
+  </section>
+
+  <!-- Pro -->
+  <section class="card">
+    <h2>Pro 功能 <span class="pill">即将上线</span></h2>
+    <p class="desc">基础功能永久免费不限次。以下高级功能 ¥29.9 一次性买断（上线后开通）：</p>
+    <div class="pro-grid">
+      <div class="pro"><h3>⚡ 批量处理</h3><p>一次上传几十个文件，批量合并 / 压缩 / 转图，自动打包下载。</p><div class="price">¥29.9 <small>一次性</small></div><br><button class="btn ghost" data-pro>了解详情</button></div>
+      <div class="pro"><h3>🔤 OCR 文字识别</h3><p>扫描版 PDF 识别为可复制、可搜索的文字，支持中英文。</p><div class="price">¥29.9 <small>一次性</small></div><br><button class="btn ghost" data-pro>了解详情</button></div>
+      <div class="pro"><h3>🧹 去水印</h3><p>一键去除 PDF 中的水印文字与图片水印，保留原排版。</p><div class="price">¥29.9 <small>一次性</small></div><br><button class="btn ghost" data-pro>了解详情</button></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <details>
+      <summary>为什么文件不会上传？（点开查看）</summary>
+      <p>本站是纯静态网页，没有后端服务器。本页用到的 pdf-lib、pdf.js、JSZip 全部随页面一起下载到你的浏览器，所有处理都在你本机内存中完成。断网后（首次加载完成）仍可继续使用。你可以在浏览器开发者工具的“网络”面板验证：处理过程中没有任何文件上传请求。</p>
+    </details>
+  </section>
+</main>
+
+<footer>
+  本地 PDF 工具箱 · 全部处理均在你的浏览器本地完成，不上传、不存储<br>
+  免费工具 · <a href="#" onclick="return false">隐私说明</a> · Pro 即将上线
+</footer>
+
+<script src="assets/vendor/pdf-lib.min.js"></script>
+<script src="assets/vendor/jszip.min.js"></script>
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>
