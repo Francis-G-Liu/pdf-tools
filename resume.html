@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>简历 ATS 评分 — 免费本地检测，简历不上传</title>
+<meta name="description" content="免费简历 ATS 评分：粘贴简历与岗位 JD，本地算出关键词匹配、量化成果、结构完整度分数与修改清单。简历不上传，只在浏览器里处理。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+textarea{width:100%;min-height:180px;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px;line-height:1.6;font-family:inherit;resize:vertical}
+textarea:focus{outline:2px solid var(--brand);border-color:transparent}
+.score-head{display:flex;gap:18px;align-items:center;margin-bottom:18px}
+.score-num{font-size:52px;font-weight:800;color:var(--brand);line-height:1}
+.score-num small{font-size:16px;color:var(--muted);font-weight:400}
+.score-sub{color:var(--muted);font-size:13px;margin-top:4px}
+.dim{margin-bottom:14px}
+.dim-top{display:flex;justify-content:space-between;font-size:14px}
+.dim-note{color:var(--muted);font-size:13px;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 16px}
+.chip{border-radius:999px;padding:2px 10px;font-size:13px}
+.chip.ok{background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0}
+.chip.miss{background:#fef2f2;color:#991b1b;border:1px solid #fecaca}
+.fixes li{margin-bottom:8px;font-size:14px}
+label.fl{display:block;font-weight:700;margin:14px 0 6px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎯 简历 ATS 评分</h1>
+  <p class="sub">关键词匹配 · 量化成果 · 结构完整度 —— 免费，不限次</p>
+  <div class="privacy">🔒 简历不上传，只在你的浏览器里计算 &nbsp;·&nbsp; 关闭页面即清除</div>
+</header>
+
+<main>
+  <section class="card">
+    <h2>粘贴简历，算出 ATS 分数</h2>
+    <p class="desc">把简历全文粘贴进来，再贴上目标岗位的 JD（可选，但贴了关键词分才准）。评分口径完全透明：关键词 35 分、量化成果 20 分、结构 20 分、动词 15 分、篇幅 10 分。</p>
+
+    <label class="fl" for="rs-resume">简历文本</label>
+    <textarea id="rs-resume" placeholder="把简历全文粘贴到这里……"></textarea>
+    <div class="row" style="margin-top:8px">
+      <label style="font-size:14px;color:var(--muted)">或从 .txt 文件载入：<input type="file" id="rs-file" accept=".txt,text/plain"></label>
+    </div>
+
+    <label class="fl" for="rs-jd">岗位 JD（可选）</label>
+    <textarea id="rs-jd" placeholder="把招聘页面的岗位职责与任职要求粘贴到这里……" style="min-height:120px"></textarea>
+
+    <div class="row" style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn" id="rs-run">开始评分</button>
+      <button class="btn ghost" id="rs-sample">填入示例</button>
+    </div>
+    <div class="status" id="rs-status"></div>
+  </section>
+
+  <section class="card hidden" id="rs-result"></section>
+
+  <section class="card">
+    <details>
+      <summary>分数是怎么算的？为什么简历不会上传？</summary>
+      <p>评分在你的浏览器里用 JavaScript 完成：从 JD 提取关键词（技能词典 + 英文技术词）与简历逐词比对；统计量化表达（数字+单位）；检查联系方式、教育、技能、经历、项目等板块是否齐全；识别行动动词与空话词；评估篇幅与条目结构。本站是纯静态网页，没有后端服务器，断网后（首次加载完成）仍可使用，可在开发者工具“网络”面板验证无上传请求。</p>
+      <p>注意：本工具模拟 ATS 的关键词与结构检查，不代表任何企业的实际筛选结果；关键词请自然写入经历，不要堆砌。</p>
+    </details>
+  </section>
+</main>
+
+<footer>
+  简历 ATS 评分 · 全部计算均在你的浏览器本地完成，不上传、不存储<br>
+  <a href="index.html">← 回到本地 PDF 工具箱</a>
+</footer>
+
+<script type="module" src="assets/resume.js"></script>
+</body>
+</html>
