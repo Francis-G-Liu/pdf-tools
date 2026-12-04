@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>图片压缩 — 免费本地压缩到指定大小，图片不上传</title>
+<meta name="description" content="免费在线图片压缩：把照片压到 100KB/200KB/500KB/1MB 以内，可改尺寸、转 JPG/PNG/WebP。图片不上传，只在浏览器本地处理，报名、交作业、传证件照都用得上。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🖼️</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header>
+  <h1>🖼️ 图片压缩</h1>
+  <p class="sub">压到指定大小 · 改尺寸 · 转格式 —— 免费，不限次</p>
+  <div class="privacy">🔒 图片不上传，只在你的浏览器里处理 &nbsp;·&nbsp; 关闭页面即清除</div>
+</header>
+
+<main>
+  <section class="card">
+    <h2>把照片压到能上传的大小</h2>
+    <p class="desc">报名系统、作业平台、证件照上传常有大小上限（如 200KB）。选好目标大小，本工具会在浏览器里自动调画质与尺寸，尽量在达标的同时保持清晰。</p>
+    <div class="drop" id="im-drop">点击选择或拖入一张图片（JPG / PNG / WebP）<input type="file" id="im-input" accept="image/jpeg,image/png,image/webp"></div>
+    <div class="row"><span id="im-info" style="color:var(--muted);font-size:14px"></span></div>
+    <div id="im-preview"></div>
+    <div class="row">
+      <label>目标大小：</label>
+      <select id="im-target">
+        <option value="100">100 KB 以内</option>
+        <option value="200" selected>200 KB 以内</option>
+        <option value="500">500 KB 以内</option>
+        <option value="1024">1 MB 以内</option>
+        <option value="0">不设上限（只改尺寸/格式）</option>
+      </select>
+      <label>最大边长：</label>
+      <select id="im-maxdim">
+        <option value="0">原尺寸</option>
+        <option value="1920" selected>1920 px</option>
+        <option value="1280">1280 px</option>
+        <option value="800">800 px</option>
+      </select>
+    </div>
+    <div class="row">
+      <label>输出格式：</label>
+      <select id="im-format">
+        <option value="jpeg" selected>JPG（照片首选，最小）</option>
+        <option value="webp">WebP（更小，部分系统不支持）</option>
+        <option value="png">PNG（无损，文件大）</option>
+      </select>
+      <label>画质（不设上限时）：</label>
+      <select id="im-quality">
+        <option value="0.92">高 92%</option>
+        <option value="0.82" selected>均衡 82%</option>
+        <option value="0.65">小体积 65%</option>
+      </select>
+    </div>
+    <button class="btn" id="im-run" disabled>开始压缩</button>
+    <div class="status" id="im-status"></div>
+    <div class="result" id="im-result"></div>
+  </section>
+
+  <section class="card">
+    <details>
+      <summary>怎么压缩的？为什么图片不会上传？</summary>
+      <p>压缩用浏览器自带的 Canvas 完成：先按「最大边长」等比缩放，再二分搜索画质，找能压到目标大小以内的最高画质；若最低画质仍超标，会再逐步缩小尺寸。本站是纯静态网页，没有后端服务器，图片只存在于你本机内存，断网后（首次加载完成）仍可使用，可在开发者工具“网络”面板验证无上传请求。</p>
+      <p>提示：PNG 是无损格式，照片转 PNG 往往更大；证件照、报名照建议用 JPG + 200KB 以内。HEIC 格式请先在相册里导出为 JPG 再压缩。</p>
+    </details>
+  </section>
+</main>
+
+<footer>
+  图片压缩 · 全部处理均在你的浏览器本地完成，不上传、不存储<br>
+  <a href="index.html">← 本地 PDF 工具箱</a> · <a href="resume.html">简历 ATS 评分</a> · <a href="privacy.html">隐私说明</a>
+</footer>
+
+<script type="module" src="assets/image.js"></script>
+</body>
+</html>
