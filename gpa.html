@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>绩点计算器 — 加权平均分与 GPA 本地计算，成绩不上传</title>
+<meta name="description" content="免费绩点计算器：填入各科分数与学分，本地算出加权平均分、4.0分段绩点和5分制绩点，还能反推剩余课程要考多少分才能达到目标。成绩不上传，只在浏览器里算。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+table.gpa{width:100%;border-collapse:collapse;margin:8px 0 14px}
+table.gpa th,table.gpa td{border-bottom:1px solid var(--line);padding:7px 6px;font-size:14px;text-align:left}
+table.gpa input{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;font-size:14px}
+table.gpa .c-gpa4{color:var(--muted);white-space:nowrap}
+table.gpa .del{border:1px solid var(--line);background:#fff;border-radius:6px;padding:4px 9px;cursor:pointer}
+.scores{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.score-box{flex:1;min-width:140px;border:1px solid var(--line);border-radius:10px;padding:14px;text-align:center;background:#fafafa}
+.score-box .v{font-size:26px;font-weight:800;color:var(--brand-d)}
+.score-box .k{font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎓 绩点计算器</h1>
+  <p class="sub">加权平均分 · 4.0 绩点 · 5 分制绩点 · 目标反推 —— 免费，不限次</p>
+  <div class="privacy">🔒 成绩不上传，只在你的浏览器里算 &nbsp;·&nbsp; 数据只存在你自己的浏览器里</div>
+</header>
+
+<main>
+  <section class="card">
+    <h2>算本学期绩点</h2>
+    <p class="desc">逐行填课程的分数（百分制）和学分，结果实时更新。等级制成绩可参考换算：优≈95、良≈85、中≈75、及格≈65、不及格≈50（各校口径不同，以学校教务系统为准）。</p>
+    <table class="gpa">
+      <thead><tr><th style="width:38%">课程名</th><th style="width:22%">分数</th><th style="width:18%">学分</th><th style="width:14%">该科绩点</th><th></th></tr></thead>
+      <tbody id="gpa-rows"></tbody>
+    </table>
+    <div class="row">
+      <button class="btn ghost" id="gpa-add">＋ 加一门课</button>
+      <button class="btn ghost" id="gpa-sample">填入示例</button>
+      <button class="btn ghost" id="gpa-clear">清空</button>
+      <button class="btn" id="gpa-copy">复制结果</button>
+    </div>
+    <div class="scores">
+      <div class="score-box"><div class="v" id="r-avg">—</div><div class="k">加权平均分</div></div>
+      <div class="score-box"><div class="v" id="r-gpa4">—</div><div class="k">绩点（4.0 分段制）</div></div>
+      <div class="score-box"><div class="v" id="r-gpa5">—</div><div class="k">绩点（5 分制）</div></div>
+    </div>
+    <div class="row"><span id="r-credits" style="color:var(--muted);font-size:14px"></span></div>
+    <div class="status" id="gpa-status"></div>
+  </section>
+
+  <section class="card">
+    <h2>目标反推：剩下要考多少分？</h2>
+    <p class="desc">奖学金线、保研线、转专业线都卡平均分。填上还没考的学分和你的目标，这里算出剩余课程需要的平均分。已修学分与当前平均会自动带入上表结果，也可手动改。</p>
+    <div class="row">
+      <label>已修学分：</label><input type="number" id="t-done" min="0" step="0.5" style="width:100px">
+      <label>当前平均分：</label><input type="number" id="t-avg" min="0" max="100" step="0.01" style="width:110px">
+    </div>
+    <div class="row">
+      <label>剩余学分：</label><input type="number" id="t-left" min="0" step="0.5" style="width:100px">
+      <label>目标平均分：</label><input type="number" id="t-target" min="0" max="100" step="0.01" style="width:110px">
+    </div>
+    <div class="result" id="t-out">填入剩余学分和目标平均分后，这里会算出剩余课程需要的平均分。</div>
+  </section>
+
+  <section class="card">
+    <details>
+      <summary>绩点是怎么换算的？为什么成绩不会上传？</summary>
+      <p>加权平均分 = Σ(分数 × 学分) ÷ 总学分。4.0 分段制：90-100 分=4.0、85-89=3.7、82-84=3.3、78-81=3.0、75-77=2.7、72-74=2.3、68-71=2.0、64-67=1.5、60-63=1.0、60 以下=0，再按学分加权。5 分制：60 分以上绩点 = 分数 ÷ 10 − 5，60 以下为 0。各学校口径可能不同（有的用线性换算、有的按等级），本站结果供估算参考，最终以教务系统为准。</p>
+      <p>本站是纯静态网页，没有后端服务器，计算全部在你的浏览器里完成；你填的课程只保存在你自己浏览器的本地存储中，方便下次打开继续算，清除浏览器数据即删除。断网后（首次加载完成）仍可使用。</p>
+    </details>
+  </section>
+</main>
+
+<footer>
+  绩点计算器 · 全部计算均在你的浏览器本地完成，不上传、不存储到服务器<br>
+  <a href="index.html">← 本地 PDF 工具箱</a> · <a href="resume.html">简历 ATS 评分</a> · <a href="image.html">图片压缩</a> · <a href="privacy.html">隐私说明</a>
+</footer>
+
+<script type="module" src="assets/gpa.js"></script>
+</body>
+</html>
