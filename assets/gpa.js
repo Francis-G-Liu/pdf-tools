@@ -70,6 +70,13 @@ const SAMPLE = [
   { name: '体育', score: 90, credit: 1 },
 ];
 
+// 天津海运职业学院软件26-1班本学期课程名（据第15周课表与任课记录）；学分各校口径不一，故留空待填
+const CLASS_COURSES = [
+  '高等数学1', '思想道德与法治', '职场通用英语1', '网页设计与制作',
+  '船舶网络技术', '信息技术基础', '人工智能', '形势与政策1',
+  '新时代大学生心理健康1', '大学生心理健康教育', '礼仪教育1', '军事理论', '体育1',
+].map((name) => ({ name, score: '', credit: '' }));
+
 const LS_KEY = 'gpa-courses-v1';
 
 function init() {
@@ -159,6 +166,13 @@ function init() {
     tbody.innerHTML = '';
     SAMPLE.forEach((c) => tbody.appendChild(rowEl(c)));
     recalc();
+  });
+  document.getElementById('gpa-class').addEventListener('click', () => {
+    tbody.innerHTML = '';
+    CLASS_COURSES.forEach((c) => tbody.appendChild(rowEl(c)));
+    recalc();
+    els.status.textContent = '已预填软件26-1班本学期课程名，填上每科分数和学分即可（学分以教务系统为准，可增删行）。';
+    els.status.className = 'status ok';
   });
   document.getElementById('gpa-clear').addEventListener('click', () => {
     tbody.innerHTML = '';
